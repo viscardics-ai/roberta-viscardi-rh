@@ -2,6 +2,56 @@ import type { Entry } from './model'
 
 export const weeklyArticles: [Entry, ...Entry[]] = [
   {
+    id: 'quem-explica-o-que-todo-mundo-ja-sabe',
+    title: 'Quem explica o que todo mundo já sabe?',
+    summary: 'Como ajudar quem está chegando a aprender as regras que ninguém escreveu.',
+    category: 'Gestão de Pessoas',
+    kind: 'Curadoria',
+    themes: ['gestao', 'lideranca', 'carreira', 'mercado'],
+    level: 'Aprofundado',
+    source: 'Redação do portal',
+    date: '2026-12-03',
+    minutes: 4,
+    image: '/images/artigos/quem-explica-o-que-todo-mundo-ja-sabe.webp',
+    imageAlt: 'Duas colegas examinam juntas a planta de um imóvel em uma sala iluminada',
+    references: [
+      { name: 'Bauer e colegas · Meta-análise sobre a adaptação de novos profissionais (2025)', url: 'https://journals.sagepub.com/doi/full/10.1177/01492063241277168' },
+      { name: 'Rodeghero e colegas · Estudo com novos profissionais da Microsoft (2021)', url: 'https://arxiv.org/abs/2011.08130' },
+    ],
+    sections: [
+      {
+        title: '',
+        text: `Na primeira sexta-feira de Júlia numa imobiliária, um cliente perguntou por mensagem se podia contar com uma vaga de garagem junto com o apartamento. Ela abriu a planta, viu uma vaga desenhada e começou a responder. Antes de apertar “enviar”, resolveu perguntar a Renata, que estava na mesa ao lado.
+
+“Essa vaga faz parte da unidade ou eu preciso confirmar?”
+
+Renata puxou a cadeira. Mostrou onde a equipe consultava a informação, quem esclarecia divergências e como dar retorno ao cliente enquanto a confirmação estivesse pendente. Para ela, eram três passos de um atendimento comum. Para Júlia, aquela conversa ensinou uma parte do trabalho que o treinamento ainda não tinha mostrado.
+
+Talvez você já tenha sido a Júlia. Ou talvez tenha sido a Renata, explicando em cinco minutos uma coisa que levou meses para aprender.`,
+      },
+      {
+        title: 'O que a equipe sabe de cor',
+        text: `Toda equipe tem atalhos de linguagem. “Vê com o comercial” parece claro até você ser a pessoa que precisa descobrir com quem falar. “Segue o fluxo de sempre” funciona para quem acompanhou a conversa em que o fluxo mudou. Para quem chegou depois, uma tarefa simples pode virar uma sequência de pequenas adivinhações.
+
+Parte desse aprendizado se resolve com documentação atualizada. Outra parte pede convivência. É ouvindo alguém explicar por que espera a confirmação antes de responder que Júlia começa a entender o que a equipe protege com aquele cuidado. Da próxima vez, ela tem um critério para decidir, inclusive se aparecer uma dúvida diferente.
+
+Uma meta-análise publicada por Talya Bauer e colegas em 2025 ajuda a olhar para esse começo por três ângulos. A pessoa está entendendo o papel dela, aprendendo as tarefas e encontrando seu lugar na equipe? Num contexto específico, uma pesquisa com 267 profissionais que entraram em equipes de desenvolvimento da Microsoft durante a pandemia apontou a dificuldade de criar vínculos com a equipe. Hoje, quando parte do trabalho acontece em mensagens e reuniões à distância, vale olhar para as conversas que quem chega consegue ter desde a primeira semana.`,
+      },
+      {
+        title: 'Ensine o raciocínio junto com a tarefa',
+        text: `Escolha uma tarefa frequente e deixe a pessoa acompanhar alguém do início ao fim. Pode ser confirmar uma informação de um imóvel ou preparar a passagem de um atendimento para outra área. Peça a quem demonstra que fale em voz alta sobre duas ou três decisões que normalmente toma no automático. Onde confere a versão certa? Em que momento pede ajuda? O que explica ao cliente quando ainda não tem uma resposta?
+
+Depois, façam uma segunda rodada com um caso parecido. A pessoa nova conduz, e a colega fica por perto. Reservem alguns minutos ao final para conversar sobre o momento em que bateu dúvida. Esse é um bom jeito de descobrir se falta um exemplo, um acesso ao sistema ou um responsável claro pela decisão.`,
+      },
+      {
+        title: 'A pergunta que vale guardar',
+        text: `No fim da primeira semana, a liderança pode marcar quinze minutos com quem chegou e perguntar **“O que você precisou adivinhar para fazer seu trabalho?”**. Dê tempo para a pessoa lembrar de uma situação concreta. Escolham uma resposta que possa virar um exemplo curto, um ajuste no guia ou uma apresentação a alguém de outra área. Na semana seguinte, voltem ao assunto para ver se a mudança ajudou.
+
+Se as próximas pessoas trouxerem a mesma dúvida, talvez a equipe tenha encontrado algo que faltava ensinar. Se trouxerem dúvidas diferentes, ela vai conhecer melhor o trabalho que cada pessoa encontra ao chegar. E, um dia, quando alguém puxar uma cadeira ao lado de Júlia, ela vai ter uma boa história para começar a explicar.`,
+      },
+    ],
+  },
+  {
     id: 'quando-tudo-e-urgente',
     title: 'Quando o “vou tentar” vira rotina',
     summary: 'Sobre o alívio de poder dizer “hoje não cabe” e ouvir “então vamos decidir juntos”.',

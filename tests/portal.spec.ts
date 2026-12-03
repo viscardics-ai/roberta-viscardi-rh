@@ -31,11 +31,13 @@ test('abre o artigo da semana pela capa principal', async ({ page }) => {
   await expect(page).toHaveURL('/materia/' + feature.id)
   await expect(page.getByRole('heading', { level: 1, name: feature.title })).toBeVisible()
   await expect(page.locator('.reading .lead')).toHaveText(feature.summary)
-  for (const section of feature.sections ?? []) {
+  const sections = feature.sections ?? []
+  for (const section of sections) {
     if (section.title) await expect(page.getByRole('heading', { name: section.title, exact: true })).toBeVisible()
-    const opening = section.text.split('\n')[0]
-    await expect(page.getByText(opening, { exact: false })).toBeVisible()
   }
+  await expect(page.locator('.reading section > p')).toHaveText(
+    sections.map(section => section.text.replace(/\*\*([^*\n]+)\*\*/g, '$1')),
+  )
 })
 
 test('pesquisa sem acentos, filtra o acervo e navega por editorias', async ({ page }) => {
