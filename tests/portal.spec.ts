@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import type { Entry, PortalData } from '../src/model'
+import { newsBriefs } from '../src/news-briefs'
 import { weeklyArticles } from '../src/weekly-articles'
 
 test('abre carrossel, mantém favoritos e histórico, exporta uma leitura', async ({ page }) => {
@@ -38,6 +39,58 @@ test('abre o artigo da semana pela capa principal', async ({ page }) => {
   await expect(page.locator('.reading section > p')).toHaveText(
     sections.map(section => section.text.replace(/\*\*([^*\n]+)\*\*/g, '$1')),
   )
+})
+
+test('lê notícias dentro do portal e consulta o crédito original', async ({ page }) => {
+  const originalExcerpt = 'A comissão apresentou dúvidas ao Ministério.'
+  const featured: Entry = {
+    id: 'noticia-1db836076e50f71bd70f35ff',
+    title: 'CBIC discute mudanças de jornada',
+    summary: originalExcerpt,
+    category: 'Legislação',
+    kind: 'Notícia',
+    themes: ['mercado'],
+    level: 'Introdução',
+    source: 'CBIC',
+    author: 'redacaocbic',
+    date: '2026-12-02T15:00:00Z',
+    url: 'https://cbic.org.br/escala-5x2',
+    evidence: 'rss',
+    minutes: 1,
+    sections: [
+      { title: 'A notícia · trecho da fonte', text: originalExcerpt },
+      { title: 'Na prática', text: 'Verifique os pontos aplicáveis à sua equipe.' },
+    ],
+  }
+  const feedOnly: Entry = {
+    ...featured,
+    id: 'noticia-0123456789abcdef01234567',
+    title: 'Emprego formal em outubro',
+    source: 'Agência Brasil',
+    author: 'Jornalista da Agência Brasil',
+    url: 'https://agenciabrasil.ebc.com.br/economia/emprego',
+    summary: 'Confira os dados sobre a evolução do emprego formal.',
+    sections: undefined,
+  }
+  const portal: PortalData = { state: 'online', entries: [featured, feedOnly], update: null }
+  await page.route('**/api/portal', route => route.fulfill({ json: portal }))
+  await page.goto('/noticias')
+  await page.getByRole('link', { name: featured.title }).click()
+  await expect(page).toHaveURL('/materia/' + featured.id)
+  await expect(page.getByRole('heading', { name: 'Resumo da notícia' })).toBeVisible()
+  await expect(page.getByText(newsBriefs[featured.id]!.text)).toBeVisible()
+  await expect(page.getByText('Crédito na fonte: Redação CBIC')).toBeVisible()
+  await expect(page.getByText('Publicação: 02/12/2026')).toBeVisible()
+  await expect(page.getByText(originalExcerpt)).toHaveCount(0)
+  await expect(page.getByRole('link', { name: 'CBIC · Fonte original' })).toHaveAttribute('href', featured.url!)
+  await expect(page.getByRole('heading', { name: 'Na prática' })).toBeVisible()
+  await page.getByRole('link', { name: 'Voltar às notícias' }).click()
+  await page.getByRole('link', { name: feedOnly.title }).click()
+  await expect(page).toHaveURL('/materia/' + feedOnly.id)
+  await expect(page.locator('.reading .lead')).toHaveText(feedOnly.summary)
+  await expect(page.getByText('Trecho divulgado pela fonte.')).toBeVisible()
+  await expect(page.getByText('Crédito na fonte: Jornalista da Agência Brasil')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Agência Brasil · Fonte original' })).toHaveAttribute('href', feedOnly.url!)
 })
 
 test('pesquisa sem acentos, filtra o acervo e navega por editorias', async ({ page }) => {

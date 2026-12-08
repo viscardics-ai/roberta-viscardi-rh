@@ -8,6 +8,7 @@ import { diary, initialEntries } from './content'
 import { sources } from './catalog'
 import { dayFormat, normalize, safeHttps, themes } from './model'
 import type { Entry, PortalData } from './model'
+import { newsBriefs } from './news-briefs'
 import { usePortal } from './state'
 
 export const practicalKinds: Entry['kind'][] = ['Ferramenta', 'Checklist', 'Modelo', 'Estudo de caso']
@@ -129,10 +130,18 @@ export function Article() {
   const fetchingEntry = !!id && /^(noticia|autoral)-[a-f0-9-]{12,36}$/.test(id) && remote?.id !== id
   useEffect(() => { if (entry) markRead(entry.id) }, [entry?.id])
   if (!entry) return loading || fetchingEntry ? <main className="page wrap" id="conteudo"><div className="skeleton" aria-label="Carregando matéria" /></main> : <NotFound />
+  const isNews = entry.kind === 'Notícia'
+  const brief = isNews ? newsBriefs[entry.id] : undefined
+  const summary = brief?.summary ?? entry.summary
+  const sections = isNews
+    ? entry.sections?.filter(section => section.title !== 'A notícia · trecho da fonte' && section.text.trim() !== entry.summary.trim())
+    : entry.sections
+  const byline = entry.source === 'CBIC' && entry.author === 'redacaocbic' ? 'Redação CBIC' : entry.author
   const references = [...(entry.url ? [{ name: entry.source + ' · Fonte original', url: entry.url }] : []), ...(entry.references ?? [])]
   function exportEntry(item: Entry) {
-    const sections = item.sections?.map(({ title, text }) => [title, text.replace(articleEmphasis, '$1')].filter(Boolean).join('\n')) ?? []
-    downloadText(item.id + '.txt', [item.title, item.summary, item.source, item.legalStatus, ...sections, ...references.map(ref => ref.name + '\n' + ref.url)].filter(Boolean).join('\n\n'))
+    const content = sections?.map(({ title, text }) => [title, text.replace(articleEmphasis, '$1')].filter(Boolean).join('\n')) ?? []
+    const credits = isNews ? [item.source, byline, item.date && dayFormat(item.date), brief && 'Resumo da Redação do portal'].filter(Boolean).join(' · ') : item.source
+    downloadText(item.id + '.txt', [item.title, summary, credits, item.legalStatus, brief?.text, ...content, ...references.map(ref => ref.name + '\n' + ref.url)].filter(Boolean).join('\n\n'))
   }
   async function share() {
     try {
@@ -141,10 +150,19 @@ export function Article() {
     } catch { flash('Copie o endereço da matéria na barra do navegador.') }
   }
   return <main id="conteudo" className="page wrap reading">
-    <Link className="back" to={entry.kind === 'Artigo autoral' ? '/ponto-de-vista' : '/'}><ArrowLeft size={16} /> Voltar {entry.kind === 'Artigo autoral' ? 'a Ponto de Vista' : 'ao início'}</Link>
+    <Link className="back" to={isNews ? '/noticias' : entry.kind === 'Artigo autoral' ? '/ponto-de-vista' : '/'}><ArrowLeft size={16} /> Voltar {isNews ? 'às notícias' : entry.kind === 'Artigo autoral' ? 'a Ponto de Vista' : 'ao início'}</Link>
     <p className="eyebrow">{entry.category}</p>
-    <h1>{entry.title}</h1><p className="lead">{entry.summary}</p>
-    <div className="reading-meta"><span>{entry.author ?? entry.source}</span><span>{entry.date ? 'Publicação: ' + dayFormat(entry.date) : 'Data de publicação indisponível'}</span>{entry.eventDate && <span>Data de referência: {dayFormat(entry.eventDate)}</span>}<span>{entry.minutes} min de leitura</span><span>{entry.level}</span></div>
+    <h1>{entry.title}</h1>
+    {!isNews && <p className="lead">{summary}</p>}
+    <div className="reading-meta">
+      <span>{isNews ? 'Fonte original: ' + entry.source : entry.author ?? entry.source}</span>
+      {isNews && byline && byline !== entry.source && <span>Crédito na fonte: {byline}</span>}
+      <span>{entry.date ? 'Publicação: ' + dayFormat(entry.date) : 'Data de publicação indisponível'}</span>
+      {entry.eventDate && <span>Data de referência: {dayFormat(entry.eventDate)}</span>}
+      <span>{brief && entry.minutes < 2 ? 2 : entry.minutes} min de leitura</span>
+      {!isNews && <span>{entry.level}</span>}
+    </div>
+    {isNews && <p className="lead">{summary}</p>}
     {entry.legalStatus && <p className="legal-status">{entry.legalStatus}</p>}
     <div className="action-row">
       <BookmarkButton entry={entry} />
@@ -153,14 +171,16 @@ export function Article() {
       <a className="secondary-button" href={'/editor?ideia=' + encodeURIComponent(entry.id)}><NotebookPen size={16} />Banco de Ideias</a>
     </div>
     {entry.image && <figure><img className="reading-photo" src={entry.image} alt={entry.imageAlt || ''} /><figcaption>{entry.imageAlt} · Imagem ilustrativa gerada para o portal.</figcaption></figure>}
-    {entry.evidence === 'rss' && <p className="research-note">Fonte consultada via RSS. O portal dispõe do título e do trecho publicado no feed. {entry.sections?.length ? 'Leitura assistida por IA. As sugestões são hipóteses para investigação.' : 'Consulte o texto original para aprofundar a leitura.'}</p>}
+    {brief && <section><h2>Resumo da notícia</h2><p className="news-credit">Redação do portal</p><p>{brief.text}</p></section>}
+    {isNews && !brief && entry.evidence === 'rss' && <p className="news-credit">{entry.originalTitle ? 'Trecho da fonte traduzido para o português.' : 'Trecho divulgado pela fonte.'}</p>}
+    {isNews && !!sections?.length && <p className="research-note">Leitura complementar para RH, elaborada com apoio de IA a partir do trecho da fonte. As sugestões são hipóteses para investigação.</p>}
     {entry.evidence === 'editorial' && <p className="research-note">Curadoria de referência do portal. Os cenários e exercícios são ilustrativos.</p>}
     {entry.originalTitle && <p className="results">Título original: {entry.originalTitle}</p>}
-    {entry.sections?.map(({ title, text }) => <section key={title}>
+    {sections?.map(({ title, text }) => <section key={title}>
       {title && <h2>{title}</h2>}
       <p>{text.split(articleEmphasis).map((part, index) => index % 2 ? <strong key={index}>{part}</strong> : part)}</p>
     </section>)}
-    {!!references.length && <section><h2>Fontes e evidências</h2><ul className="sources-links">{references.map(ref => <li key={ref.url}><External href={ref.url}>{ref.name}</External></li>)}</ul></section>}
+    {!!references.length && <section><h2>{isNews ? 'Publicação original' : 'Fontes e evidências'}</h2><ul className="sources-links">{references.map(ref => <li key={ref.url}><External href={ref.url}>{ref.name}</External></li>)}</ul></section>}
     <div className="action-row">{themes.filter(theme => entry.themes.includes(theme.id)).map(theme => <Link key={theme.id} className="secondary-button" to={'/tema/' + theme.id}>{theme.label}</Link>)}</div>
   </main>
 }

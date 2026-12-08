@@ -191,6 +191,7 @@ h1, h2, h3, p { margin: 0; }
 .reading section h2 { margin-bottom: 7px; font-size: 23px; letter-spacing: -.032em; }
 .reading section p { font-size: 17px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
 .reading .reading-meta { display: flex; gap: 9px 15px; flex-wrap: wrap; color: var(--muted); margin: 14px 0; font-size: 13px; }
+.reading .news-credit { margin: 8px 0; color: var(--muted); font-size: 13px; }
 .reading .legal-status { color: #075637; background: #e5f4ed; display: inline-block; padding: 6px 10px; border-radius: 6px; font-weight: 650; font-size: 13px; }
 .sources-links { padding-left: 18px; line-height: 1.7; }
 .sources-links a, .text-link { color: #004b88; text-decoration: underline; text-underline-offset: 3px; }
