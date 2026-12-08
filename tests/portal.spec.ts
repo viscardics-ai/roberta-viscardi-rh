@@ -11,6 +11,8 @@ test('mantém a posição do logo ao abrir editorias, matérias e páginas curta
     await page.evaluate(() => document.fonts.ready)
     const home = await logo.boundingBox()
     expect(home).not.toBeNull()
+    const banner = await page.locator('.hero').boundingBox()
+    expect(home?.x, 'alinhamento com o banner em ' + width + ' × ' + height).toBe(banner?.x)
 
     await page.getByRole('link', { name: 'Ler o artigo' }).click()
     await expect(page.getByRole('heading', { level: 1, name: weeklyArticles[0].title })).toBeVisible()
