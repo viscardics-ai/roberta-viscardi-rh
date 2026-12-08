@@ -3,6 +3,30 @@ import type { Entry, PortalData } from '../src/model'
 import { newsBriefs } from '../src/news-briefs'
 import { weeklyArticles } from '../src/weekly-articles'
 
+test('mantém a posição do logo ao abrir editorias, matérias e páginas curtas', async ({ page }) => {
+  const logo = page.getByRole('link', { name: 'Roberta Viscardi, início' })
+  for (const [width, height] of [[1920, 920], [1440, 900], [1536, 1024], [390, 844]]) {
+    await page.setViewportSize({ width, height })
+    await page.goto('/')
+    await page.evaluate(() => document.fonts.ready)
+    const home = await logo.boundingBox()
+    expect(home).not.toBeNull()
+
+    await page.getByRole('link', { name: 'Ler o artigo' }).click()
+    await expect(page.getByRole('heading', { level: 1, name: weeklyArticles[0].title })).toBeVisible()
+    expect(await logo.boundingBox(), 'matéria em ' + width + ' × ' + height).toEqual(home)
+
+    if (width <= 620) await page.getByRole('button', { name: 'Abrir menu' }).click()
+    await page.getByRole('navigation', { name: 'Menu principal' }).getByRole('link', { name: 'Notícias' }).click()
+    await expect(page.getByRole('heading', { level: 1, name: 'Notícias', exact: true })).toBeVisible()
+    expect(await logo.boundingBox(), 'notícias em ' + width + ' × ' + height).toEqual(home)
+
+    await page.getByRole('link', { name: 'Favoritos', exact: true }).click()
+    await expect(page.getByRole('heading', { level: 1, name: 'Favoritos' })).toBeVisible()
+    expect(await logo.boundingBox(), 'favoritos em ' + width + ' × ' + height).toEqual(home)
+  }
+})
+
 test('abre carrossel, mantém favoritos e histórico, exporta uma leitura', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { name: weeklyArticles[0].title, exact: true })).toBeVisible()

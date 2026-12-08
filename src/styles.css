@@ -3,6 +3,7 @@
   color: #091a36;
   background: #fff;
   font-synthesis: none;
+  overflow-y: scroll;
   --navy: #091a36;
   --deep: #071c3b;
   --blue: #002b5c;
@@ -257,11 +258,12 @@ h1, h2, h3, p { margin: 0; }
   .newsletter { padding-inline: 13px; gap: 8px; }
 }
 
-/* Fit the opening grid into shorter desktop windows while letting headlines wrap. */
+/* Keep the shared header and opening grid compact in shorter desktop windows. */
 @media (min-width: 1171px) and (max-height: 1000px) {
-  .home-page .header-top { height: auto; min-height: clamp(58px, 8vh, 76px); }
-  .home-page .search { flex-basis: clamp(235px, calc(60vw - 520px), 411px); }
-  .home-page .navigation { height: clamp(38px, 5vh, 48px); }
+  .header-top { height: auto; min-height: clamp(58px, 8vh, 76px); }
+  .search { flex-basis: clamp(235px, calc(60vw - 520px), 411px); }
+  .navigation { height: clamp(38px, 5vh, 48px); }
+
   .home-page .page-brush-bottom { top: calc(100vh - 92px); height: 120px; }
   .home-grid { margin-top: clamp(12px, 1.8vh, 18px); }
 
