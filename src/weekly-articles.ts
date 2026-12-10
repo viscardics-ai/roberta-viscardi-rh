@@ -2,6 +2,54 @@ import type { Entry } from './model'
 
 export const weeklyArticles: [Entry, ...Entry[]] = [
   {
+    id: 'e-se-a-proxima-pessoa-ja-estiver-aqui',
+    title: 'E se a próxima pessoa já estiver aqui?',
+    summary: 'Como abrir caminhos de carreira para quem já faz parte da equipe.',
+    category: 'Gestão de Pessoas',
+    kind: 'Curadoria',
+    themes: ['gestao', 'lideranca', 'carreira', 'mercado'],
+    level: 'Aprofundado',
+    source: 'Redação do portal',
+    date: '2026-12-10',
+    minutes: 4,
+    image: '/images/artigos/e-se-a-proxima-pessoa-ja-estiver-aqui.webp',
+    imageAlt: 'Duas colegas conversam à mesa e examinam um caderno em uma sala clara',
+    references: [
+      { name: 'Ingrid Haegele · Estudo sobre barreiras à mobilidade interna (2026)', url: 'https://www.aeaweb.org/articles?id=10.1257/aer.20220264' },
+      { name: 'Alan Benson e Ben A. Rissing · Estudo sobre mobilidade interna e retenção (2020)', url: 'https://doi.org/10.1287/orsc.2020.1362' },
+    ],
+    sections: [
+      {
+        title: '',
+        text: `Quando uma incorporadora abriu uma vaga no pós-venda, Camila soube pelo anúncio que uma amiga mandou no celular. Ela trabalhava na equipe de documentação e, nos últimos meses, tinha começado a anotar quais dúvidas dos compradores voltavam depois da assinatura do contrato. Queria entender o que acontecia quando o atendimento passava para a próxima área.
+
+O anúncio pedia experiência com aquela passagem. Camila pensou em se candidatar e guardou o link. Na semana anterior, tinha ouvido da chefia que seria difícil imaginar a documentação sem ela. Recebeu aquilo como elogio. Ao olhar para a vaga, ficou na dúvida sobre como seria recebida se dissesse que queria tentar.
+
+Quem lidera também conhece esse aperto. É bom ter alguém que encontra um documento quando todo mundo já desistiu de procurar. E dá trabalho preparar outra pessoa para assumir essa parte da rotina. Quanto mais a equipe depende de Camila, mais importante fica conversar sobre como dividir o que ela aprendeu.`,
+      },
+      {
+        title: 'A vaga começa antes da divulgação',
+        text: `Em estudo publicado em 2026, a economista Ingrid Haegele analisou registros de pessoal e respostas a pesquisas em uma grande empresa. Naquele contexto, a dificuldade de gestores abrirem mão de pessoas das suas equipes desestimulava candidaturas internas. Em outra pesquisa, feita numa rede varejista, Alan Benson e Ben Rissing observaram que profissionais de alto desempenho que haviam avançado dentro da organização estavam entre os menos propensos a pedir demissão.
+
+Cada estudo retrata uma empresa. Para o RH, eles levantam uma pergunta que vale investigar em casa. Se pouca gente se candidata a uma vaga interna, quem ficou sabendo dela a tempo? E quem se sentiu à vontade para tentar? O silêncio de Camila poderia parecer falta de interesse para quem nunca soube que ela salvou o anúncio.`,
+      },
+      {
+        title: 'Como abrir uma oportunidade de verdade',
+        text: `Divulgue a vaga num canal acessível às equipes, com prazo claro e um contato do RH para tirar dúvidas. Escreva o que a pessoa precisa saber ao entrar e o que poderá aprender nos primeiros meses. Para a vaga de pós-venda, saber organizar o retorno ao cliente pode ser essencial. Conhecer cada tela do sistema da área pode fazer parte do treinamento.
+
+Na seleção, proponha o mesmo caso fictício às pessoas candidatas. Um comprador recebeu informações diferentes sobre o próximo passo. Como você conferiria o que aconteceu e combinaria um retorno? A equipe avaliadora pode observar como cada pessoa verifica os fatos, explica o que ainda está pendente e organiza a passagem para a área responsável. Camila ganha uma oportunidade de mostrar o que aprendeu. Quem vem de fora também pode demonstrar sua experiência.
+
+Se a mudança acontecer, combine com a área de origem o que será repassado, quem vai assumir e quando termina a transição. Reserve tempo na jornada para esse repasse. Assim a equipe antiga ganha fôlego, e a pessoa começa o novo trabalho com espaço para se dedicar a ele.`,
+      },
+      {
+        title: 'Uma conversa que cabe nesta semana',
+        text: `Antes de abrir a próxima vaga, experimente perguntar a alguém da equipe **“Que parte do trabalho você gostaria de conhecer melhor?”**. Escute a resposta e combinem um passo possível. Talvez seja acompanhar um atendimento em outra área, com horário reservado e alguém para explicar as decisões. Voltem à conversa algumas semanas depois para descobrir o que vale desenvolver a partir dali.
+
+Camila pode acabar escolhendo outro caminho, inclusive dentro da própria documentação. O que faz diferença é poder dizer o que quer aprender e ver que existe um jeito de começar.`,
+      },
+    ],
+  },
+  {
     id: 'quem-explica-o-que-todo-mundo-ja-sabe',
     title: 'Quem explica o que todo mundo já sabe?',
     summary: 'Como ajudar quem está chegando a aprender as regras que ninguém escreveu.',
